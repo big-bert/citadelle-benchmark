@@ -1,0 +1,2 @@
+# Sandbox API and file transfers
+huggingface_hub==2.7.0

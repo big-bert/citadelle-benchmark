@@ -1,0 +1,10 @@
+--- a/index.html
++++ b/index.html
+@@ -40,6 +40,7 @@
+               <li><a href="#brand-haiticiv">HaitiCiv</a></li>
+               <li><a href="#brand-fightforfreedom" data-i18n="b5.short">Age of Freedom</a></li>
+               <li><a href="#brand-archives" data-i18n="b7.name">Haiti Archives</a></li>
++              <li><a href="/citadellebenchmark/">Citadelle Benchmark</a></li>
+               <li><a href="#brand-mmpb">MMPB Studio</a></li>
+             </ul>
+           </li>

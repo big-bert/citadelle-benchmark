@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Citadelle Benchmark, please cite this software and identify the prompt by its SHA-256 digest."
+type: software
+title: Citadelle Benchmark
+authors:
+  - family-names: Martin
+    given-names: Bertrand
+  - name: MMPB Studio
+repository-code: "https://github.com/big-bert/citadelle-benchmark"
+url: "https://haiti.la/citadellebenchmark/"
+license: MIT
+keywords:
+  - Haiti
+  - cultural heritage
+  - Blender
+  - generative AI
+  - 3D reconstruction

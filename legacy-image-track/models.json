@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "models": [
+    {
+      "id": "gpt-image-1",
+      "display_name": "GPT Image 1",
+      "provider": "OpenAI",
+      "adapter": "openai",
+      "api_model": "gpt-image-1",
+      "open_weights": false,
+      "release_date": "2025-04",
+      "est_cost_usd": 0.04,
+      "notes": "Native multimodal image generation via OpenAI Images API."
+    },
+    {
+      "id": "imagen-4",
+      "display_name": "Imagen 4",
+      "provider": "Google DeepMind",
+      "adapter": "gemini",
+      "api_model": "imagen-4.0-generate-001",
+      "open_weights": false,
+      "release_date": "2025-05",
+      "est_cost_usd": 0.04,
+      "notes": "Google Imagen 4 via Gemini API."
+    },
+    {
+      "id": "gemini-2.5-flash-image",
+      "display_name": "Gemini 2.5 Flash Image",
+      "provider": "Google DeepMind",
+      "adapter": "gemini_native",
+      "api_model": "gemini-2.5-flash-image-preview",
+      "open_weights": false,
+      "release_date": "2025-08",
+      "est_cost_usd": 0.039,
+      "notes": "Native LLM interleaved image generation."
+    },
+    {
+      "id": "flux-2-pro",
+      "display_name": "FLUX.2 Pro",
+      "provider": "Black Forest Labs",
+      "adapter": "bfl",
+      "api_model": "flux-2-pro",
+      "open_weights": false,
+      "release_date": "2025-11",
+      "est_cost_usd": 0.05,
+      "notes": "Black Forest Labs flagship text-to-image model."
+    },
+    {
+      "id": "qwen-image",
+      "display_name": "Qwen-Image",
+      "provider": "Alibaba Qwen",
+      "adapter": "manual",
+      "api_model": "Qwen/Qwen-Image",
+      "open_weights": true,
+      "release_date": "2025-08",
+      "est_cost_usd": 0.01,
+      "notes": "Open-weights multimodal image generator; run via HF Inference or import locally."
+    },
+    {
+      "id": "grok-2-image",
+      "display_name": "Grok Image",
+      "provider": "xAI",
+      "adapter": "openai_compat",
+      "api_model": "grok-2-image-1212",
+      "open_weights": false,
+      "release_date": "2025-03",
+      "est_cost_usd": 0.07,
+      "notes": "xAI Aurora image generation endpoint."
+    }
+  ]
+}

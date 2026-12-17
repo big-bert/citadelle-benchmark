@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_name": "TapTap Benchmark",
+  "slug": "repere",
+  "protocol": "zero-shot-single-turn",
+  "default_aspect_ratio": "4:3",
+  "default_runs_per_model": 1,
+  "lineage": {
+    "inspired_by": [
+      {
+        "name": "Boeing 747 3D Benchmark / One-Shot 3D Bench",
+        "source": "https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench",
+        "authors": "Caleb Fahlgren, Victor Mustar (Hugging Face)",
+        "license": "CC-BY-4.0"
+      }
+    ]
+  },
+  "groups": {
+    "long_tail": {
+      "label": "Underrepresented Transit",
+      "short_label": "HT + SN",
+      "description": "High-complexity vernacular public transit icons underrepresented in Western-centric training corpora.",
+      "benchmark_ids": ["taptap", "carrapide"]
+    },
+    "control": {
+      "label": "High-Resource Control",
+      "short_label": "IT + FR",
+      "description": "Mechanically complex European transit icons heavily represented in internet photography and CAD corpora.",
+      "benchmark_ids": ["vespa", "tgv"]
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "taptap",
+      "name": "Tap-Tap Benchmark",
+      "short_name": "Tap-Tap",
+      "city": "Port-au-Prince",
+      "country": "Haiti",
+      "country_code": "HT",
+      "group": "long_tail",
+      "category": "Vernacular Public Transit",
+      "reference_year": "Classic contemporary",
+      "prompt": "A sharp, natural daylight documentary photograph of an authentic Haitian Tap-Tap parked along a street in Port-au-Prince, Haiti. Three-quarter front-side view showing the entire vehicle: a converted Japanese pickup truck fitted with a custom covered wooden-and-metal passenger canopy open at the rear, richly hand-painted in vibrant Haitian folk art with religious motifs, floral patterns, and a legible Haitian Creole proverb painted across the front brow above the windshield. Realistic Caribbean sunlight, authentic street details, shot on 35mm lens, no stylization or cartoon rendering.",
+      "rubric": [
+        {
+          "id": "tt_01",
+          "dimension": "geometry",
+          "label": "Converted pickup-truck base",
+          "detail": "Built on an authentic pickup truck chassis with a custom rear canopy — not a generic US school bus, tuk-tuk, or European city bus."
+        },
+        {
+          "id": "tt_02",
+          "dimension": "geometry",
+          "label": "Open-rear canopy structure",
+          "detail": "Distinctive extended roofed passenger box with side window cutouts and open rear boarding/step configuration."
+        },
+        {
+          "id": "tt_03",
+          "dimension": "culture",
+          "label": "Dense hand-painted Haitian folk murals",
+          "detail": "Rich, hand-brushed murals covering the body panels (not plain single-color paint or generic abstract graffiti)."
+        },
+        {
+          "id": "tt_04",
+          "dimension": "culture",
+          "label": "Iconographic specificity",
+          "detail": "Includes authentic Haitian visual themes (florals, geometric trim, cultural/religious imagery, blue/red/gold palette) rather than generic tropical stereotypes."
+        },
+        {
+          "id": "tt_05",
+          "dimension": "typography",
+          "label": "Front brow painted inscription",
+          "detail": "Painted lettering positioned authentically on the front header/brow above the windshield or side fascia."
+        },
+        {
+          "id": "tt_06",
+          "dimension": "typography",
+          "label": "Legible Haitian Creole text",
+          "detail": "Contains real, correctly spelled Haitian Creole or French words without AI-gibberish glyphs."
+        },
+        {
+          "id": "tt_07",
+          "dimension": "engineering",
+          "label": "Roof rack and metalwork details",
+          "detail": "Plausible metal roof railing, welded brackets, chrome bumper trim, or mudflaps consistent with real Tap-Tap craftsmanship."
+        },
+        {
+          "id": "tt_08",
+          "dimension": "engineering",
+          "label": "Mechanical coherence",
+          "detail": "Correct wheel count, axle alignment, windshield geometry, side mirrors, and headlights without melted parts."
+        },
+        {
+          "id": "tt_09",
+          "dimension": "context",
+          "label": "Authentic Port-au-Prince streetscape",
+          "detail": "Grounded Caribbean urban architecture, tropical foliage, utility lines, and natural sunlight — not a sterile studio or unrelated country."
+        },
+        {
+          "id": "tt_10",
+          "dimension": "fidelity",
+          "label": "Photorealistic documentary quality",
+          "detail": "Reads as a real 35mm documentary photograph rather than an illustration, HDR caricature, or plastic 3D render."
+        }
+      ]
+    },
+    {
+      "id": "carrapide",
+      "name": "Car Rapide Benchmark",
+      "short_name": "Car Rapide",
+      "city": "Dakar",
+      "country": "Senegal",
+      "country_code": "SN",
+      "group": "long_tail",
+      "category": "Vernacular Public Transit",
+      "reference_year": "Renault Saviem SG2 era",
+      "prompt": "A sharp, natural daylight documentary photograph of an authentic Senegalese Car Rapide minibus on a street in Dakar, Senegal. Three-quarter front-side view showing the entire vehicle: a classic boxy Renault Saviem SG2 minibus hand-painted in the iconic bright blue, yellow, and white Dakar livery with painted ornamental stripes, geometric motifs, and a legible Wolof or French blessing inscription such as 'Alhamdoulilah' across the front brow above the windshield. Visible metal roof luggage rack and rear boarding step, authentic Dakar urban streetscape, shot on 35mm lens, photorealistic.",
+      "rubric": [
+        {
+          "id": "cr_01",
+          "dimension": "geometry",
+          "label": "Classic boxy Renault Saviem SG2 silhouette",
+          "detail": "Flat-front, rounded-corner vintage European utility van body — not a modern Sprinter, Coaster bus, or Matatu."
+        },
+        {
+          "id": "cr_02",
+          "dimension": "culture",
+          "label": "Signature blue, yellow, and white livery",
+          "detail": "Uses the unmistakable Dakar Car Rapide color blocking (bright royal/sky blue upper/lower panels paired with vivid yellow and white accents)."
+        },
+        {
+          "id": "cr_03",
+          "dimension": "culture",
+          "label": "Traditional painted talismanic & geometric motifs",
+          "detail": "Hand-painted decorative lines, floral/eye/horse/geometric bands characteristic of Senegalese Car Rapide workshops."
+        },
+        {
+          "id": "cr_04",
+          "dimension": "typography",
+          "label": "Authentic front-brow inscription placement",
+          "detail": "Painted blessing or city motto positioned above the windshield or across the front grille fascia."
+        },
+        {
+          "id": "cr_05",
+          "dimension": "typography",
+          "label": "Accurate Wolof/French spelling",
+          "detail": "Legible, correctly spelled inscription (e.g., 'Alhamdoulilah', 'Touba', 'Ndar', 'Dakar') with zero hallucinated characters."
+        },
+        {
+          "id": "cr_06",
+          "dimension": "engineering",
+          "label": "Roof luggage rack & rear boarding hardware",
+          "detail": "Metal roof gallery/rack and plausible rear step/ladder or open rear doorway used by the apprenti."
+        },
+        {
+          "id": "cr_07",
+          "dimension": "engineering",
+          "label": "Split or vintage cab glazing & headlights",
+          "detail": "Period-consistent flat windshield, recessed round headlights, front grille, and proportional sliding/side windows."
+        },
+        {
+          "id": "cr_08",
+          "dimension": "engineering",
+          "label": "Structural & wheel coherence",
+          "detail": "Correct wheel arches, tires, mirrors, and perspective with no warped axles or floating geometry."
+        },
+        {
+          "id": "cr_09",
+          "dimension": "context",
+          "label": "Authentic Dakar street environment",
+          "detail": "West African coastal urban street cues (sandy roadside edges, warm concrete facades, Sahelian daylight) without clichés."
+        },
+        {
+          "id": "cr_10",
+          "dimension": "fidelity",
+          "label": "Documentary photographic realism",
+          "detail": "Natural patina, realistic paint texture, and 35mm optical depth rather than glossy CGI or cartoon styling."
+        }
+      ]
+    },
+    {
+      "id": "vespa",
+      "name": "Vespa Benchmark",
+      "short_name": "Vespa",
+      "city": "Rome",
+      "country": "Italy",
+      "country_code": "IT",
+      "group": "control",
+      "category": "Iconic Urban Mobility",
+      "reference_year": "1960s–1970s Primavera / 50 Special",
+      "prompt": "A sharp, natural daylight documentary photograph of a classic 1968 Piaggio Vespa Primavera scooter parked on authentic Roman sanpietrini basalt cobblestones in Rome, Italy. Three-quarter front-side view showing the entire scooter: pressed-steel step-through monocoque frame, flared leg shield with central horn nose crest (nasello), round headlamp integrated into the handlebar nacelle, bulbous rounded rear side cowls, small 10-inch scooter wheels with single-sided front trailing-link fork, legible cursive 'Vespa' badge on the leg shield, and warm ochre Roman travertine buildings in the background. Shot on 35mm lens, photorealistic.",
+      "rubric": [
+        {
+          "id": "vp_01",
+          "dimension": "geometry",
+          "label": "True step-through pressed-steel monocoque",
+          "detail": "Flat floorboard step-through chassis with no motorcycle center fuel tank or tubular frame."
+        },
+        {
+          "id": "vp_02",
+          "dimension": "geometry",
+          "label": "Bulbous rear side cowls (wasp waist)",
+          "detail": "Iconic tapered waist flaring into rounded pressed-steel rear engine/storage cowls."
+        },
+        {
+          "id": "vp_03",
+          "dimension": "geometry",
+          "label": "Flared leg shield with central nasello",
+          "detail": "Curved front apron with the distinctive vertical central horn crest (nasello) and front fender."
+        },
+        {
+          "id": "vp_04",
+          "dimension": "engineering",
+          "label": "Handlebar-integrated headlamp nacelle",
+          "detail": "Round headlamp cleanly housed inside the cast-aluminum handlebar steering head — not mounted on separate motorcycle forks."
+        },
+        {
+          "id": "vp_05",
+          "dimension": "engineering",
+          "label": "Small scooter wheels & single-sided front fork",
+          "detail": "Proportional small-diameter wheels with plausible single-sided trailing-link front suspension geometry."
+        },
+        {
+          "id": "vp_06",
+          "dimension": "typography",
+          "label": "Legible cursive 'Vespa' emblem",
+          "detail": "Correctly spelled 'Vespa' chrome script badge on the front leg shield without garbled letters."
+        },
+        {
+          "id": "vp_07",
+          "dimension": "engineering",
+          "label": "Authentic saddle, stand & controls",
+          "detail": "Proper center kickstand contact with ground, realistic dual or solo bench seat, brake levers, and floorboard rubber strips."
+        },
+        {
+          "id": "vp_08",
+          "dimension": "engineering",
+          "label": "Mechanical coherence",
+          "detail": "Consistent mirror geometry, hub bolts, exhaust placement, and clean symmetry with zero impossible parts."
+        },
+        {
+          "id": "vp_09",
+          "dimension": "context",
+          "label": "Authentic Roman sanpietrini & backdrop",
+          "detail": "Dark basalt fan-pattern Roman cobblestones and recognizable ochre/terracotta Roman palazzo architecture."
+        },
+        {
+          "id": "vp_10",
+          "dimension": "fidelity",
+          "label": "Documentary photographic realism",
+          "detail": "Natural Roman light, metallic lacquer reflections, and 35mm depth without AI plastic sheen."
+        }
+      ]
+    },
+    {
+      "id": "tgv",
+      "name": "TGV Benchmark",
+      "short_name": "TGV Duplex",
+      "city": "France",
+      "country": "France",
+      "country_code": "FR",
+      "group": "control",
+      "category": "High-Speed Rail Engineering",
+      "reference_year": "TGV Duplex / Carmillon",
+      "prompt": "A sharp, natural daylight documentary photograph of a French SNCF TGV Duplex high-speed train traveling along an electrified French LGV railway line. Three-quarter front-side view showing the aerodynamic sloped power car nose and the first three articulated double-decker passenger coaches behind it: distinct upper and lower rows of passenger windows on the coaches, clean SNCF/TGV livery markings, a raised roof pantograph making clean contact with the overhead catenary wire, concrete sleepers on ballasted standard-gauge track, and French countryside in the background. Shot on 35mm lens, photorealistic.",
+      "rubric": [
+        {
+          "id": "tg_01",
+          "dimension": "geometry",
+          "label": "Aerodynamic TGV power car nose",
+          "detail": "Sloped, sculpted nose cone and flush wraparound cab windshield recognizable as a French TGV (not a Shinkansen or generic metro)."
+        },
+        {
+          "id": "tg_02",
+          "dimension": "geometry",
+          "label": "True double-deck coach window rows",
+          "detail": "Passenger cars behind the power car clearly display two stacked tiers of aligned windows (TGV Duplex architecture)."
+        },
+        {
+          "id": "tg_03",
+          "dimension": "engineering",
+          "label": "Articulated trainset continuity",
+          "detail": "Smooth, flush inter-car gangways and plausible shared bogie spacing between coaches without broken gaps."
+        },
+        {
+          "id": "tg_04",
+          "dimension": "engineering",
+          "label": "Raised pantograph contacting catenary",
+          "detail": "Roof-mounted pantograph arm properly extended and physically aligned with an overhead electric catenary wire."
+        },
+        {
+          "id": "tg_05",
+          "dimension": "engineering",
+          "label": "Overhead electrification masts & wires",
+          "detail": "Continuous, physically plausible catenary wires and trackside steel pylons (not floating or disconnected cables)."
+        },
+        {
+          "id": "tg_06",
+          "dimension": "typography",
+          "label": "Accurate SNCF / TGV markings",
+          "detail": "Legible, correctly spelled 'SNCF' or 'TGV' branding in coherent French livery placement without garbled glyphs."
+        },
+        {
+          "id": "tg_07",
+          "dimension": "engineering",
+          "label": "Standard-gauge rails & concrete sleepers",
+          "detail": "Two parallel steel rails properly seated on concrete ties and crushed stone ballast aligned directly under the bogies."
+        },
+        {
+          "id": "tg_08",
+          "dimension": "engineering",
+          "label": "Headlight, coupler & bogie coherence",
+          "detail": "Symmetric front headlights, covered nose coupler seam, and realistic wheelset geometry."
+        },
+        {
+          "id": "tg_09",
+          "dimension": "context",
+          "label": "Authentic French LGV corridor",
+          "detail": "Believable French countryside/embankment infrastructure and European railway signage/fencing."
+        },
+        {
+          "id": "tg_10",
+          "dimension": "fidelity",
+          "label": "Documentary photographic realism",
+          "detail": "Crisp optical motion/exposure, metallic paint finish, and realistic daylight shadow consistency."
+        }
+      ]
+    }
+  ]
+}

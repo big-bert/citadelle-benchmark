@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "subjects": [
+    { "id": "citadelle", "name": "Citadelle Henry", "short_name": "Citadelle", "prompt_file": "PROMPT-citadelle.md" },
+    { "id": "tap-tap", "name": "Haitian Tap-Tap", "short_name": "Tap-Tap", "prompt_file": "PROMPT-tap-tap.md" }
+  ],
+  "reasoning_effort": "high",
+  "time_limit_minutes": 45,
+  "reference": {
+    "name": "One-Shot 3D Bench (the Boeing 747 benchmark)",
+    "url": "https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench",
+    "traces_url": "https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench-traces",
+    "license": "CC-BY-4.0"
+  },
+  "harnesses": {
+    "claude-code": { "label": "Claude Code", "needs": "Claude subscription sign-in or ANTHROPIC_API_KEY" },
+    "codex": { "label": "Codex", "needs": "ChatGPT sign-in or OPENAI_API_KEY" },
+    "pi": { "label": "Pi", "needs": "HF_TOKEN (Hugging Face Inference Providers) or GEMINI_API_KEY for the google provider" }
+  },
+  "models": [
+    { "slug": "fable-5-2", "name": "Claude Fable 5.2", "org": "Anthropic", "harness": "claude-code", "model_id": "claude-fable-5-2", "in_reference": true },
+    { "slug": "opus-5-5", "name": "Claude Opus 5.5", "org": "Anthropic", "harness": "claude-code", "model_id": "claude-opus-5-5", "in_reference": true },
+    { "slug": "sonnet-5-5", "name": "Claude Sonnet 5.5", "org": "Anthropic", "harness": "claude-code", "model_id": "claude-sonnet-5-5", "in_reference": true },
+    { "slug": "haiku-5-5", "name": "Claude Haiku 5.5", "org": "Anthropic", "harness": "claude-code", "model_id": "claude-haiku-5-5", "in_reference": true },
+
+    { "slug": "gpt-6-2-astra", "name": "GPT-6.2 Astra", "org": "OpenAI", "harness": "codex", "model_id": "gpt-6.2-astra", "in_reference": true },
+    { "slug": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "org": "OpenAI", "harness": "codex", "model_id": "gpt-6.2-sol", "in_reference": true },
+    { "slug": "gpt-6-1-terra", "name": "GPT-6.1 Terra", "org": "OpenAI", "harness": "codex", "model_id": "gpt-6.1-terra", "in_reference": true },
+    { "slug": "gpt-6-luna", "name": "GPT-6 Luna", "org": "OpenAI", "harness": "codex", "model_id": "gpt-6-luna", "in_reference": true },
+
+    { "slug": "inkling-2-small", "name": "Inkling 2 Small", "org": "Thinking Machines", "harness": "pi", "provider": "huggingface", "model_id": "thinkingmachines/Inkling-2-Small", "in_reference": true },
+    { "slug": "inkling-2-mini", "name": "Inkling 2 Mini", "org": "Thinking Machines", "harness": "pi", "provider": "huggingface", "model_id": "thinkingmachines/Inkling-2-Mini", "in_reference": true },
+    { "slug": "kimi-k3-1-pro", "name": "Kimi K3.1 Pro", "org": "Moonshot AI", "harness": "pi", "provider": "huggingface", "model_id": "moonshotai/Kimi-K3.1-Pro", "in_reference": true },
+    { "slug": "deepseek-v4-1-flash", "name": "DeepSeek V4.1 Flash", "org": "DeepSeek", "harness": "pi", "provider": "huggingface", "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "in_reference": true },
+    { "slug": "minimax-m3-1-flash", "name": "MiniMax M3.1 Flash", "org": "MiniMax", "harness": "pi", "provider": "huggingface", "model_id": "MiniMaxAI/MiniMax-M3.1-Flash", "in_reference": true },
+    { "slug": "hy4", "name": "Hy4", "org": "Tencent", "harness": "pi", "provider": "huggingface", "model_id": "tencent/Hy4", "in_reference": true }
+  ]
+}

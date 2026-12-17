@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Citadelle Benchmark · haiti.la</title>
+  <meta name="description" content="Can AI models recreate the Citadelle Henry (Citadelle Laferrière) and a Haitian Tap-Tap in Blender? One prompt per subject. No follow-ups." />
+  <meta property="og:title" content="Citadelle Benchmark" />
+  <meta property="og:description" content="One prompt per subject. No follow-ups. Every AI model builds the Citadelle Henry (Citadelle Laferrière) and a Haitian Tap-Tap in 3D." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://haiti.la/citadellebenchmark/" />
+  <meta property="og:url" content="https://haiti.la/citadellebenchmark/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to the results</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <a class="home-mark" href="https://haiti.la/" aria-label="haiti.la home">haiti<span>.la</span></a>
+        <span class="divider" aria-hidden="true">/</span>
+        <span class="project-tag">CITADELLE BENCHMARK</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#gallery">Results</a>
+        <a href="#figures">Figures</a>
+        <a href="#method">Prompt and method</a>
+        <a href="#names">Why two names?</a>
+        <a class="nav-pill" href="data/benchmark-data.json" target="_blank" rel="noopener">JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="emptyBanner" class="sample-banner" hidden>
+    <div class="container sample-banner-inner">
+      <strong>No runs yet</strong>
+      <span>Explore the two prompts and the planned model roster. Results will appear as we publish them.</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Citadelle Benchmark</h1>
+        <p class="lead">
+          One prompt per subject. No follow-ups. <span id="modelCount"></span> models.
+          Each model uses Blender to recreate the <strong>Citadelle Henry</strong>,
+          also known as the Citadelle Laferrière, and a Haitian <strong>Tap-Tap</strong>.
+          <a class="names-link" href="#names">Why do we give the fortress both names?</a>
+        </p>
+        <p class="hero-ref">
+          We follow the method used for Hugging Face's Boeing 747 benchmark,
+          <a href="https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench" target="_blank" rel="noopener">One-Shot 3D Bench</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section section-first">
+      <div class="container">
+        <div class="section-head">
+          <h2>Every result, side by side</h2>
+          <p class="section-note">Each picture is the model's own render. Click one to turn it in 3D.</p>
+        </div>
+        <div id="subjectTabs" class="tabs" role="group" aria-label="Choose a subject"></div>
+        <div id="galleryGrid" class="tile-grid"></div>
+        <p id="galleryWaiting" class="table-note" hidden></p>
+      </div>
+    </section>
+
+    <section id="figures" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cost, time and size</h2>
+          <p class="section-note">One run per model and subject. This is not a ranking.</p>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th data-sort="name">Model</th>
+                  <th data-sort="harness_label">Ran in</th>
+                  <th data-sort="cost_usd" class="num">Cost</th>
+                  <th data-sort="minutes" class="num">Time</th>
+                  <th data-sort="triangles" class="num">Triangles</th>
+                  <th>Files</th>
+                </tr>
+              </thead>
+              <tbody id="figuresBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          Costs exclude GPU rental. For runs made on a subscription the figure is the
+          API list-price equivalent, otherwise it is what the tool reported. Hover a cost to see its basis.
+        </p>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Prompt and method</h2>
+        </div>
+
+        <div class="method-grid">
+          <div class="panel">
+            <div class="panel-bar">
+              <h3 id="promptTitle">The exact prompt</h3>
+              <button id="copyPromptBtn" class="pill" type="button">Copy</button>
+            </div>
+            <p id="promptText" class="prompt-text"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-bar">
+              <h3>How it is run</h3>
+            </div>
+            <ul class="facts">
+              <li>Each model gets one prompt and an empty folder. Headless Blender 5.3 runs on a dedicated GPU through Hugging Face Jobs.</li>
+              <li>It has to write a script that builds the subject from nothing, check its own renders, and hand back a <code>.glb</code> and a three.js page.</li>
+              <li>The run is stopped at <span id="timeLimit"></span> minutes. Whatever is in the folder is the submission.</li>
+              <li>Claude models run in Claude Code, GPT models in Codex, the others in Pi. Reasoning effort is <span id="effort"></span> for all.</li>
+              <li>We publish the files the model delivers — <code>build.py</code>, <code>scene.glb</code>, <code>render.png</code>, <code>index.html</code>.</li>
+              <li>
+                This follows <a href="https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench" target="_blank" rel="noopener">One-Shot 3D Bench</a>
+                by Caleb Fahlgren at Hugging Face (CC-BY-4.0): same rules, same tools, same published files. Only the subjects change.
+              </li>
+            </ul>
+            <div class="panel-actions">
+              <a class="btn btn-primary" href="https://github.com/big-bert/citadelle-benchmark" target="_blank" rel="noopener">Source on GitHub</a>
+              <a class="btn btn-ghost" href="https://huggingface.co/datasets/bigberty/citadelle-benchmark" target="_blank" rel="noopener">Hugging Face dataset</a>
+              <a class="btn btn-ghost" href="https://huggingface.co/spaces/bigberty/citadelle-benchmark" target="_blank" rel="noopener">Hugging Face Space</a>
+              <a class="btn btn-ghost" href="data/benchmark-data.json" target="_blank" rel="noopener">Download the data</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="names" class="section names" aria-labelledby="names-title">
+      <div class="container">
+        <h2 id="names-title">One fortress, two names</h2>
+        <p class="lead">
+          If a model can recreate the Citadelle under one name but builds a generic
+          castle under the other, what have we learned about its 3D skills?
+        </p>
+
+        <div class="names-grid">
+          <div>
+            <h3>A fortress built to defend Haitian independence</h3>
+            <p>
+              After Haiti declared independence in 1804, Jean-Jacques Dessalines
+              tasked Henry Christophe with building a fortress to guard against a
+              French invasion. <a href="https://whc.unesco.org/en/list/180/">UNESCO’s account of the site</a>
+              calls the fortress <strong>Citadelle Henry</strong> and the peak beneath it
+              <strong>Pic Laferrière</strong>.
+            </p>
+            <p>
+              How did the fortress come to bear the other name? In 1980, Gérard
+              Jolibois wrote that after Christophe’s kingdom fell in 1820, people
+              began calling the fortress by the name of the coffee estate where it
+              stood. Haiti’s heritage institute, ISPAN, later
+              <a href="https://groupedereflexionlabadiecitadellehenry.org/BULLETIN%20DE%20L%27ISPAN%20No%208.pdf#page=5" hreflang="fr">reprinted his account (PDF, in French)</a>.
+            </p>
+            <p>
+              Using the estate’s name can obscure the role Haitians played in
+              building a monument to their own freedom. In 2005,
+              <a href="https://lenouvelliste.com/article/19174/autour-de-la-citadelle" hreflang="fr"><cite>Le Nouvelliste</cite> reported</a>
+              that Haiti’s Ministry of Culture urged people to use <strong>Citadelle Christophe</strong>,
+              arguing that the name helped reclaim Haitian identity.
+            </p>
+            <aside class="interview" aria-label="Historian’s perspective">
+              <h4>Who built a monument to freedom?</h4>
+              <p>
+                Historian Marlene Daut describes Christophe’s commitment to Haitian
+                sovereignty and the cost his rule imposed on ordinary people. Those
+                who could not pay their taxes in money could be sent to work on the Citadelle.
+              </p>
+              <a href="https://news.yale.edu/2025/04/07/recalling-life-henry-christophe-haitis-first-and-last-king">Read Marlene Daut’s interview in Yale News</a>
+            </aside>
+          </div>
+
+          <div>
+            <h3>How a model could get it wrong</h3>
+            <p>
+              A model might associate <strong>Citadelle Laferrière</strong> with the
+              fortress’s distinctive shape, yet associate <strong>Henry</strong> mainly
+              with the king. We don’t know how often either name appeared in any
+              model’s training data.
+            </p>
+            <p>
+              A model could build a convincing fort and describe it as a French
+              colonial outpost, reversing the history of who built it and why.
+              Another might correctly describe the central courtyard, then fill it
+              with solid stone in Blender. Comparing the model’s explanation with
+              the 3D scene can help distinguish a historical mistake from a modeling error.
+            </p>
+            <p>
+              <strong>For the first round, every model gets both names.</strong>
+              We put Henry first to follow UNESCO’s usage and include Laferrière
+              to give models another way to identify the site. The
+              <a href="#method" data-subject="citadelle">Citadelle prompt</a> asks for the mountaintop but gives no
+              floor plan or reference image. This round can’t tell us how much
+              either name changes the result.
+            </p>
+            <details class="name-study">
+              <summary>How could we test the effect of the name?</summary>
+              <p>
+                In a separate experiment, we could vary only the name in the
+                opening sentence and repeat each version in fresh sessions.
+              </p>
+              <ol type="A">
+                <li>Citadelle Henry</li>
+                <li>Citadelle Laferrière</li>
+                <li>Citadelle Henry, also known as the Citadelle Laferrière</li>
+              </ol>
+              <p>
+                First, a text-only test could check whether each model identifies
+                the same landmark. For the 3D runs, we would keep the tools, hardware
+                and time limit fixed. Reviewers could compare the silhouette, courtyard
+                and terrain with the real site without knowing which name each model saw.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Citadelle Benchmark · built by <a href="https://mmpb.studio/">MMPB Studio</a> · code MIT, outputs CC-BY-4.0</span>
+      <span id="generatedAt" class="muted"></span>
+    </div>
+  </footer>
+
+  <dialog id="viewer" class="viewer" aria-label="3D model">
+    <div class="viewer-media" id="viewerMedia"></div>
+    <div class="viewer-side">
+      <div class="viewer-head">
+        <div>
+          <strong id="viewerModel" class="viewer-model"></strong>
+          <span id="viewerOrg" class="muted"></span>
+        </div>
+        <button id="viewerClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <dl id="viewerFacts" class="viewer-facts"></dl>
+      <div id="viewerLinks" class="viewer-links"></div>
+      <p id="viewerNote" class="viewer-note"></p>
+      <div id="viewerNav" class="viewer-nav">
+        <button id="viewerPrev" class="btn btn-ghost" type="button">← Previous</button>
+        <button id="viewerNext" class="btn btn-ghost" type="button">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=10" defer></script>
+</body>
+</html>

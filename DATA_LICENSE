@@ -1,0 +1,17 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The Citadelle Benchmark prompts, published benchmark data and manifests,
+generated 3D models and renders, scoring rubrics, blind-evaluation records
+and generated image artifacts are available under CC BY 4.0 to the extent
+that the contributors hold rights in them. The software is covered by LICENSE.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution:
+  Bertrand Martin and MMPB Studio — Citadelle Benchmark
+  https://haiti.la/citadellebenchmark/
+
+The prompts adapt the rules and deliverables of Caleb Fahlgren's One-Shot
+3D Bench (CC BY 4.0) to the Citadelle Henry and Haitian Tap-Tap, adding
+the mountaintop and in-model paintwork requirements respectively.
+https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench

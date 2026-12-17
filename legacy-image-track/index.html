@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>The TapTap Benchmark · MMPB Studio</title>
+  <meta name="description" content="One prompt, one try, every model: what AI makes when asked for a Haitian Tap-Tap. Open source, modeled on Hugging Face's Boeing 747 benchmark." />
+  <meta property="og:title" content="The TapTap Benchmark" />
+  <meta property="og:description" content="One prompt, one try, every model. See what each AI made when asked for a Haitian Tap-Tap." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mmpb.studio/repere/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to the images</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <a class="mmpb-mark" href="https://mmpb.studio/" aria-label="MMPB Studio home">
+          <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="0" y="0" width="9" height="9" rx="2.5" fill="#3B3B44" />
+            <rect x="11" y="0" width="9" height="9" rx="2.5" fill="#3B3B44" />
+            <rect x="0" y="11" width="9" height="9" rx="2.5" fill="#3B3B44" />
+            <rect x="11" y="11" width="9" height="9" rx="2.5" fill="#CDFF57" />
+          </svg>
+          <span class="mmpb-wordmark">MMPB</span>
+        </a>
+        <span class="divider" aria-hidden="true">/</span>
+        <span class="project-tag">TAPTAP BENCHMARK <span class="ver">v1.0</span></span>
+      </div>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#gallery">Images</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#checks">Checklist</a>
+        <a href="#method">Method</a>
+        <a class="nav-pill" href="data/benchmark-data.json" target="_blank" rel="noopener">JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sampleBanner" class="sample-banner" hidden>
+    <div class="container sample-banner-inner">
+      <strong>Example data</strong>
+      <span>No model has been run yet. Every score on this page is a placeholder that shows how the page will look.</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>The TapTap Benchmark</h1>
+        <p class="lead">
+          One prompt, one try, every model. Here is what each one made when asked for a Haitian
+          <strong>Tap-Tap</strong>, then a Senegalese <strong>Car Rapide</strong>, an Italian
+          <strong>Vespa</strong> and a French <strong>TGV</strong>.
+        </p>
+        <p class="hero-ref">
+          Modeled on Hugging Face's Boeing 747 benchmark,
+          <a href="https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench" target="_blank" rel="noopener">One-Shot 3D Bench</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section section-first">
+      <div class="container">
+        <div class="section-head">
+          <h2>Every image, side by side</h2>
+          <p class="section-note">Click an image to see it full size with its checklist.</p>
+        </div>
+
+        <div id="galleryTabs" class="tabs" role="group" aria-label="Choose a vehicle"></div>
+        <div id="galleryBody"></div>
+      </div>
+    </section>
+
+    <section id="ranking" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Which model does best?</h2>
+          <p class="section-note">Scores are the share of checks passed. One image per model and vehicle.</p>
+        </div>
+
+        <div class="chart-grid">
+          <div class="panel chart-card">
+            <h3>Overall score</h3>
+            <p class="chart-sub">Share of all 40 checks passed</p>
+            <div id="overallChart"></div>
+          </div>
+
+          <div class="panel chart-card">
+            <h3>Rarely vs widely photographed vehicles</h3>
+            <p class="chart-sub">A longer line means a bigger gap between the two groups</p>
+            <div class="legend">
+              <span><i class="dot dot-solid"></i>Tap-Tap + Car Rapide</span>
+              <span><i class="dot dot-hollow"></i>Vespa + TGV</span>
+            </div>
+            <div id="gapChart"></div>
+          </div>
+
+          <div class="panel chart-card">
+            <h3>Pass rate by skill</h3>
+            <p class="chart-sub">Average of all models, hardest first</p>
+            <div id="skillChart"></div>
+          </div>
+        </div>
+
+        <details class="panel table-details">
+          <summary>Show all scores as a table</summary>
+          <div class="table-wrap">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-sort="display_name">Model</th>
+                  <th data-sort="overall_score" class="num">Overall</th>
+                  <th data-sort="taptap" class="num">Tap-Tap</th>
+                  <th data-sort="carrapide" class="num">Car Rapide</th>
+                  <th data-sort="vespa" class="num">Vespa</th>
+                  <th data-sort="tgv" class="num">TGV</th>
+                  <th data-sort="representation_gap" class="num">Gap</th>
+                  <th data-sort="avg_latency_s" class="num">Time</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTableBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="checks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>What each model got right</h2>
+          <p class="section-note">The 10 checks for one vehicle, model by model.</p>
+        </div>
+        <div id="checkTabs" class="tabs" role="group" aria-label="Choose a vehicle"></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table id="checkTable" class="check-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-n">1</span>
+            <strong>Same prompt, one try</strong>
+            <p>Each model receives the exact same text. The first image it returns is the one we keep. No retries, no tuning.</p>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <strong>10 yes-or-no checks</strong>
+            <p>The checks were written before any image was made: shape, mechanics, cultural detail, lettering, setting and realism.</p>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <strong>Scored blind</strong>
+            <p>The reviewer sees shuffled images with the model names removed, so the score cannot follow a favourite.</p>
+          </li>
+        </ol>
+
+        <div class="method-grid">
+          <div class="panel">
+            <div class="panel-bar">
+              <h3>The exact prompts</h3>
+              <button id="copyPromptBtn" class="pill" type="button">Copy</button>
+            </div>
+            <div id="promptTabs" class="tabs tabs-inset"></div>
+            <p id="promptText" class="prompt-text"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-bar">
+              <h3>Run it yourself</h3>
+              <button id="copyBibtexBtn" class="pill" type="button">Copy citation</button>
+            </div>
+            <pre class="cli"><code>git clone https://github.com/mmpbstudio/repere.git
+cd repere
+python3 harness/run_bench.py --dry-run
+python3 harness/blind_grader.py --reviewer "Your Name"
+python3 harness/build_site.py</code></pre>
+            <p class="panel-text">
+              Code is MIT, images and scores are CC-BY-4.0. Our reference is Hugging Face's Boeing 747 benchmark,
+              <a href="https://huggingface.co/datasets/cfahlgren1/oneshot-3d-bench" target="_blank" rel="noopener">One-Shot 3D Bench</a>: one prompt, no follow-ups, every output published.
+            </p>
+            <div class="panel-actions">
+              <a class="btn btn-primary" href="https://github.com/mmpbstudio/repere" target="_blank" rel="noopener">View on GitHub</a>
+              <a class="btn btn-ghost" href="data/benchmark-data.json" target="_blank" rel="noopener">Download the data</a>
+            </div>
+            <pre id="bibtexCode" hidden>@misc{taptapbench2026,
+  title        = {The TapTap Benchmark},
+  author       = {Martin, Bertrand and {MMPB Studio}},
+  year         = {2026},
+  howpublished = {\url{https://mmpb.studio/repere/}},
+  note         = {Tap-Tap, Car Rapide, Vespa, and TGV evaluation inspired by cfahlgren1/oneshot-3d-bench}
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TapTap Benchmark v1.0 · built by <a href="https://mmpb.studio/">MMPB Studio</a></span>
+      <span id="generatedAt" class="muted"></span>
+    </div>
+  </footer>
+
+  <dialog id="viewer" class="viewer" aria-label="Image detail">
+    <div class="viewer-media" id="viewerMedia"></div>
+    <div class="viewer-side">
+      <div class="viewer-head">
+        <div>
+          <strong id="viewerModel" class="viewer-model"></strong>
+          <span id="viewerProvider" class="muted"></span>
+        </div>
+        <button id="viewerClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="viewerTabs" class="tabs"></div>
+      <div id="viewerScore" class="viewer-score"></div>
+      <ul id="viewerChecks" class="viewer-checks"></ul>
+      <p id="viewerNote" class="viewer-note"></p>
+      <div class="viewer-nav">
+        <button id="viewerPrev" class="btn btn-ghost" type="button">← Previous model</button>
+        <button id="viewerNext" class="btn btn-ghost" type="button">Next model →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=4" defer></script>
+</body>
+</html>
